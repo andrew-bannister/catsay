@@ -1,8 +1,14 @@
-use std::env::args;
+use clap::Parser;
+
+#[derive(Parser)]
+struct Options {
+    message: String,
+}
 
 fn main() {
-    let message = args().nth(1)
-        .expect("missing message");
+    let options = Options::parse();
+    let message = options.message;
+
     println!("{}", message);
     println!("  \\");
     println!("   \\");
