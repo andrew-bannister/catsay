@@ -1,4 +1,5 @@
 use clap::Parser;
+use colored::Colorize;
 
 #[derive(Parser)]
 struct Options {
@@ -14,10 +15,13 @@ fn main() {
 
     let eye = if options.dead { "x" } else { "o" };
 
-    println!("{}", message);
+    println!(
+        "{}",
+        message.bright_yellow().underline().bold().on_purple(),
+    );
     println!("  \\");
     println!("   \\");
     println!("     /\\_/\\");
-    println!("     ({eye} {eye})");
+    println!("     ({eye} {eye})", eye=eye.red().bold());
     println!("    =( I )=");
 }
